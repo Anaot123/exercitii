@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz C/C++</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            margin: 0;
+            padding: 0;
+            color: white;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 800px;
+            margin: 40px auto;
+            background: rgba(0,0,0,0.3);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .question h3 {
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            background: #00c6ff;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0072ff;
+        }
+
+        #result {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .correct {
+            color: #00ff99;
+        }
+
+        .wrong {
+            color: #ff8080;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Quiz C/C++</h1>
+
+    <form id="quizForm">
+
+        <!-- Intrebarea 1 -->
+        <div class="question">
+            <h3>1. Ce tip de date se folosește pentru numere întregi în C/C++?</h3>
+
+            <label><input type="radio" name="q1" value="a"> float</label>
+            <label><input type="radio" name="q1" value="b"> char</label>
+            <label><input type="radio" name="q1" value="c"> int</label>
+            <label><input type="radio" name="q1" value="d"> double</label>
+        </div>
+
+        <!-- Intrebarea 2 -->
+        <div class="question">
+            <h3>2. Care instrucțiune este utilizată pentru afișare în C++?</h3>
+
+            <label><input type="radio" name="q2" value="a"> scanf()</label>
+            <label><input type="radio" name="q2" value="b"> cin</label>
+            <label><input type="radio" name="q2" value="c"> printf()</label>
+            <label><input type="radio" name="q2" value="d"> cout</label>
+        </div>
+
+        <!-- Intrebarea 3 -->
+        <div class="question">
+            <h3>3. Ce instrucțiune repetitivă execută codul cât timp condiția este adevărată?</h3>
+
+            <label><input type="radio" name="q3" value="a"> if</label>
+            <label><input type="radio" name="q3" value="b"> while</label>
+            <label><input type="radio" name="q3" value="c"> switch</label>
+            <label><input type="radio" name="q3" value="d"> break</label>
+        </div>
+
+        <!-- Intrebarea 4 -->
+        <div class="question">
+            <h3>4. Ce simbol se folosește pentru comentarii pe o singură linie în C/C++?</h3>
+
+            <label><input type="radio" name="q4" value="a"> ##</label>
+            <label><input type="radio" name="q4" value="b"> //</label>
+            <label><input type="radio" name="q4" value="c"> /**</label>
+            <label><input type="radio" name="q4" value="d"> &&</label>
+        </div>
+
+        <!-- Intrebarea 5 -->
+        <div class="question">
+            <h3>5. Ce tip de date este utilizat pentru valori reale?</h3>
+
+            <label><input type="radio" name="q5" value="a"> bool</label>
+            <label><input type="radio" name="q5" value="b"> float</label>
+            <label><input type="radio" name="q5" value="c"> int</label>
+            <label><input type="radio" name="q5" value="d"> char</label>
+        </div>
+
+        <button type="button" onclick="verificaQuiz()">Verifică răspunsurile</button>
+
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+
+function verificaQuiz() {
+
+    // Raspunsuri corecte
+    const raspunsuri = {
+        q1: "c",
+        q2: "d",
+        q3: "b",
+        q4: "b",
+        q5: "b"
+    };
+
+    let scor = 0;
+
+    // Verificare raspunsuri
+    for (let intrebare in raspunsuri) {
+
+        const raspunsUtilizator =
+            document.querySelector('input[name="' + intrebare + '"]:checked');
+
+        if (raspunsUtilizator) {
+
+            if (raspunsUtilizator.value === raspunsuri[intrebare]) {
+                scor++;
+            }
+        }
+    }
+
+    // Afisare rezultat
+    const rezultat = document.getElementById("result");
+
+    rezultat.innerHTML =
+        "Ai obținut <span class='correct'>" +
+        scor +
+        "</span> din 5 puncte!";
+
+    // Mesaj suplimentar
+    if (scor === 5) {
+        rezultat.innerHTML += "<br>Excelent!";
+    }
+    else if (scor >= 3) {
+        rezultat.innerHTML += "<br>Bine!";
+    }
+    else {
+        rezultat.innerHTML += "<br>Mai exersează!";
+    }
+}
+
+</script>
+
+</body>
+</html>
